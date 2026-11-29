@@ -1,0 +1,68 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Just Study</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f766e">
+<style>
+:root{--bg:#0b1f23;--card:#12313a;--ac:#2dd4bf;--tx:#ecfeff;--mu:#8fb8bf}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;padding-bottom:40px}
+header{padding:28px 20px 18px;background:linear-gradient(160deg,#0f766e,#0b1f23 75%)}
+h1{font-size:26px}header p{color:#b6e5e0;margin-top:6px;font-size:14px}
+.tabs{display:flex;gap:8px;margin-top:16px}.tabs button{flex:1;padding:11px 8px;font-weight:600;background:#ffffff14}.tabs button.on{background:var(--ac);color:#06312d}
+.sub{display:flex;gap:8px;margin:18px 0 -8px}.sub button{flex:1;font-size:13px;padding:8px}.sub button.on{background:#ffffff26;border-color:var(--ac);color:var(--ac)}
+.bar{height:6px;background:#ffffff22;border-radius:4px;margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);width:0}
+.stat{font-size:12px;color:#b6e5e0;margin-top:6px}
+main{max-width:760px;margin:auto;padding:0 16px}
+.sec{margin-top:26px}.sec h2{font-size:18px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.sec h2 b{background:var(--ac);color:#06312d;border-radius:8px;width:28px;height:28px;display:grid;place-items:center;font-size:14px}
+.sec small{color:var(--mu);display:block;margin-bottom:12px;font-size:13px}
+.card{display:flex;gap:12px;background:var(--card);border-radius:16px;overflow:hidden;margin-bottom:12px;cursor:pointer;border:1px solid #ffffff10;transition:transform .15s}
+.card:active{transform:scale(.98)}.card img{width:42%;object-fit:cover;aspect-ratio:16/9;align-self:center}
+.card div{padding:12px 4px 12px 12px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.card h3{font-size:15px;line-height:1.5}.card span{font-size:12px;color:var(--mu)}
+.card.done h3::after{content:" ✓";color:var(--ac)}
+.card.soon{opacity:.55;cursor:default;padding:16px;display:block}.card.soon h3{font-size:15px}
+#pl{position:fixed;inset:0;background:#000d;display:none;z-index:9;overflow:auto}
+#pl.on{display:block}.box{max-width:900px;margin:auto;background:var(--bg);min-height:100%}
+video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+.ctl{padding:14px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{background:var(--card);color:var(--tx);border:1px solid #ffffff22;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer}
+button.on{background:var(--ac);color:#06312d;border-color:var(--ac)}
+.ttl{padding:0 16px 8px;font-size:17px}.nx{padding:0 16px 16px;color:var(--mu);font-size:13px}
+.note{margin:20px 16px 0;font-size:12px;color:var(--mu);line-height:1.8;border-top:1px solid #ffffff15;padding-top:14px}
+</style></head><body>
+<header><h1 dir="ltr">Just Study</h1><p>شرح صوتي بالعربي المصري، مرتب حسب المشكلة، مع حالات عملاء وروتين كامل</p><div class="tabs" id="tb"></div><div class="bar"><i id="pb"></i></div><div class="stat" id="st"></div></header>
+<main id="m"></main>
+<div id="pl"><div class="box"><div class="ctl"><button onclick="cl()">✕ رجوع</button></div><video id="v" controls playsinline></video><div class="ttl" id="t"></div>
+<div class="ctl" id="sp"></div><div class="ctl"><button id="pv">◀ السابق</button><button id="nx">التالي ▶</button></div><div class="nx" id="nt"></div>
+<div class="note">المحتوى مبني على كورس The Cosmetologist (PharmAcademy). أمثلة حالات العملاء ومرطبات الجفاف اقتراحات تعليمية وليست نصًا من الكورس. المنتجات من: Vichy, Bioderma, La Roche-Posay, Eucerin, CeraVe, Uriage.</div></div></div>
+<script>
+const D=[
+{n:"١",t:"حب الشباب والبشرة الدهنية",d:"من الفهم للعلاج",v:[
+ {id:"acne-1",t:"الجزء ١: إزاي حب الشباب بيتكون، والـ 7 حالات، وأمثلة عملاء",m:"6 د"},
+ {id:"acne-2",t:"الجزء ٢: الروتين الكامل صباحًا ومساءً والمنتجات",m:"6 د"}]},
+{n:"٢",t:"الجفاف (Xerosis)",d:"الدرجات الثلاث والروتين",v:[
+ {id:"dry-1",t:"الجزء ١: الفرق بين الجافة والـ Xerosis، الدرجات، حالات",m:"6 د"},
+ {id:"dry-2",t:"الجزء ٢: غسول ومرطب وروتين كامل",m:"6 د"}]},
+{n:"٣",t:"منطقة العين",d:"الهالات والانتفاخ والتجاعيد والمنتجات",v:[
+ {id:"eye-1",t:"الجزء ١: ليه جلد العين مختلف، الهالات، الانتفاخ، حالات",m:"6 د"},
+ {id:"eye-2",t:"الجزء ٢: المنتجات وطريقة التطبيق والروتين",m:"6 د"}]},{n:"٤",t:"العناية بالشفايف",d:"الجفاف والتشقق والتصبغ والمنتجات",v:[
+ {id:"lip-1",t:"الجزء ١: ليه الشفايف مختلفة، الجفاف، التشقق، التصبغ، حالات",m:"6 د"},
+ {id:"lip-2",t:"الجزء ٢: المنتجات والروتين",m:"5 د"}]},{n:"٥",t:"أساسيات العناية بالبشرة",d:"قريبًا",s:1}];
+const L=D.flatMap(s=>s.s?[]:s.v),W=JSON.parse(localStorage.w||"{}"),P=JSON.parse(localStorage.p||"{}");
+const v=document.getElementById('v');let cur=0,T=localStorage.t||'cos',U=localStorage.u||'vid';
+function sub(x){U=x;localStorage.u=x;R()}
+const PD=[{t:'كورس The Cosmetologist: الجزء ١ (صفحات 1 لـ 98)',s:'من أساسيات البشرة',f:'cosmetology-1'},{t:'الجزء ٢ (صفحات 99 لـ 196)',s:'أساسيات البشرة، ثم بداية الدهنية وحب الشباب',f:'cosmetology-2'},{t:'الجزء ٣ (صفحات 197 لـ 294)',s:'الدهنية وحب الشباب، الجفاف، بداية العين',f:'cosmetology-3'},{t:'الجزء ٤ (صفحات 295 لـ 392)',s:'العين والشفايف وأقسام البراندات',f:'cosmetology-4'}];
+function tab(x){T=x;localStorage.t=x;R()}
+function R(){tb.innerHTML=`<button class="${T=='cos'?'on':''}" onclick="tab('cos')">Cosmetology</button><button class="${T=='ph'?'on':''}" onclick="tab('ph')">Pharmacology</button>`;
+if(T=='ph'){pb.parentNode.style.display='none';st.textContent='';m.innerHTML='<section class="sec"><h2><b>Rx</b>Pharmacology</h2><small>قريبًا</small><div class="card soon"><h3>قيد التجهيز: فيديوهات الفارماكولوجي هتتضاف هنا</h3></div></section>';return}
+const sb=`<div class="sub"><button class="${U=='vid'?'on':''}" onclick="sub('vid')">Video</button><button class="${U=='pdf'?'on':''}" onclick="sub('pdf')">PDF</button></div>`;
+if(U=='pdf'){pb.parentNode.style.display='none';st.textContent='';m.innerHTML=sb+'<section class="sec"><h2><b>PDF</b>ملفات الكورس</h2><small>اضغط لفتح الملف. الملفات كبيرة، فافتحها على واي فاي</small>'+PD.map(x=>`<a class="card" style="text-decoration:none;color:inherit" href="${x.f}.pdf" target="_blank"><div style="padding:16px"><h3>${x.t}</h3><span>${x.s} · PDF 98 صفحة</span></div></a>`).join('')+'</section>';return}
+pb.parentNode.style.display='';const dn=L.filter(x=>W[x.id]).length;pb.style.width=100*dn/L.length+"%";st.textContent=`شاهدت ${dn} من ${L.length} فيديوهات`;
+m.innerHTML=sb+D.map(s=>`<section class="sec"><h2><b>${s.n}</b>${s.t}</h2><small>${s.d}</small>`+(s.s?`<div class="card soon"><h3>قيد التجهيز</h3></div>`:s.v.map(x=>`<div class="card ${W[x.id]?'done':''}" onclick="op('${x.id}')"><img src="${x.id}.jpg" alt=""><div><h3>${x.t}</h3><span>${x.m}${P[x.id]&&!W[x.id]?' · كملت '+Math.round(P[x.id])+'%':''}</span></div></div>`).join(''))+`</section>`).join('')}
+function op(id){cur=L.findIndex(x=>x.id==id);pl.classList.add('on');v.src=`${id}.mp4`;t.textContent=L[cur].t;
+nt.textContent=cur<L.length-1?'التالي: '+L[cur+1].t:'آخر فيديو متاح حاليًا';v.currentTime=0;v.play().catch(()=>{});}
+function cl(){v.pause();pl.classList.remove('on');R()}
+pv.onclick=()=>op(L[Math.max(0,cur-1)].id);nx.onclick=()=>op(L[Math.min(L.length-1,cur+1)].id);
+v.ontimeupdate=()=>{if(v.duration){P[L[cur].id]=100*v.currentTime/v.duration;localStorage.p=JSON.stringify(P)}};
+v.onended=()=>{W[L[cur].id]=1;localStorage.w=JSON.stringify(W)};
+sp.innerHTML=[0.75,1,1.25,1.5].map(r=>`<button class="${r==1?'on':''}" onclick="v.playbackRate=${r};[...sp.children].forEach(b=>b.classList.remove('on'));this.classList.add('on')">${r}x</button>`).join('');
+R();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
