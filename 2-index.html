@@ -1,0 +1,144 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pharmastudy</title><link rel="icon" href="2-pharma-192.png"><link rel="manifest" href="28-manifest.json"><meta name="theme-color" content="#000000"><script>if(localStorage.th=="light")document.documentElement.classList.add("light")</script>
+<style>
+:root{--bg:#000;--card:#111;--ac:#c9ccd1;--tx:#e9ebee;--mu:#a3a7ad;--onac:#000;--ov:#ffffff14;--ov2:#ffffff22;--ov3:#ffffff26;--bd:#2c2e32;--hd:linear-gradient(160deg,#2b2d31,#000 75%);--hm:#b4b8be}
+html.light{--bg:#f2f3f5;--card:#fff;--ac:#2f3237;--tx:#17181a;--mu:#5b6066;--onac:#fff;--ov:#00000010;--ov2:#00000018;--ov3:#0000001f;--bd:#d9dbe0;--hd:linear-gradient(160deg,#fff,#e1e3e7 80%);--hm:#4a4e54}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;padding-bottom:40px}
+header{padding:28px 20px 18px;background:var(--hd)}
+h1{font-size:26px}header p{color:var(--hm);margin-top:6px;font-size:14px}
+.tabs{display:flex;gap:8px;margin-top:16px}.tabs button{flex:1;padding:11px 8px;font-weight:600;background:var(--ov)}.tabs button.on{background:var(--ac);color:var(--onac)}
+.sub{display:flex;gap:8px;margin:18px 0 -8px}.sub button{flex:1;font-size:13px;padding:8px}.sub button.on{background:var(--ov3);border-color:var(--ac);color:var(--ac)}
+.bar{height:6px;background:var(--ov2);border-radius:4px;margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);width:0}
+.stat{font-size:12px;color:var(--hm);margin-top:6px}
+main{max-width:760px;margin:auto;padding:0 16px}
+.sec{margin-top:26px}.sec h2{font-size:18px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.sec h2 b{background:var(--ac);color:var(--onac);border-radius:8px;width:28px;height:28px;display:grid;place-items:center;font-size:14px}
+.sec small{color:var(--mu);display:block;margin-bottom:12px;font-size:13px}
+.card{display:flex;gap:12px;background:var(--card);border-radius:16px;overflow:hidden;margin-bottom:12px;cursor:pointer;border:1px solid var(--bd);transition:transform .15s}
+.card:active{transform:scale(.98)}.card img{width:42%;object-fit:cover;aspect-ratio:16/9;align-self:center}
+.card div{padding:12px 4px 12px 12px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.card h3{font-size:15px;line-height:1.5}.card span{font-size:12px;color:var(--mu)}
+.card.done h3::after{content:" ✓";color:var(--ac)}
+.card.soon{opacity:.55;cursor:default;padding:16px;display:block}.card.soon h3{font-size:15px}
+#pl{position:fixed;inset:0;background:#000d;display:none;z-index:9;overflow:auto}
+#pl.on{display:block}.box{max-width:900px;margin:auto;background:var(--bg);min-height:100%}
+video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+.ctl{padding:14px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer}
+button.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.ttl{padding:0 16px 8px;font-size:17px}.nx{padding:0 16px 16px;color:var(--mu);font-size:13px}
+.note{margin:20px 16px 0;font-size:12px;color:var(--mu);line-height:1.8;border-top:1px solid var(--bd);padding-top:14px}
+.add{width:100%;margin-top:18px;padding:13px;background:var(--ac);color:var(--onac);font-weight:700;border:0;font-size:15px}
+.card .dl{position:absolute;left:8px;top:8px;background:#000a;border:0;padding:5px 9px;font-size:12px;color:#fff}.card{position:relative}
+.ph0{width:42%;aspect-ratio:16/9;align-self:center;display:grid;place-items:center;background:var(--bg);color:var(--ac);font-size:28px}
+#md{position:fixed;inset:0;background:#000b;display:none;z-index:20;align-items:center;justify-content:center;padding:16px}#md.on{display:flex}
+.mb{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:18px;width:100%;max-width:460px;display:flex;flex-direction:column;gap:12px}
+.mb input,.mb select{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:11px;font:inherit;font-size:15px;width:100%}
+#fe{color:#fca5a5;font-size:13px;min-height:16px}
+audio{color-scheme:dark}html.light audio{color-scheme:light}body{padding-bottom:90px!important}
+#hb{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:18px;width:54px;height:54px;border-radius:50%;background:var(--ac);border:0;padding:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 4px 14px #0008}
+#hb i{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--onac)}
+#sm{position:fixed;inset:0;background:#0000;display:none;z-index:30;transition:background .25s}#sm.on{display:block}#sm.sh2{background:#000b}
+.sh{position:absolute;top:0;bottom:0;left:0;width:78%;max-width:320px;background:var(--bg);padding:28px 16px calc(18px + env(safe-area-inset-bottom));border-right:1px solid var(--bd);transform:translateX(-100%);transition:transform .25s}#sm.sh2 .sh{transform:none}
+.sh h3{font-size:18px;margin-bottom:4px}.sh small{color:var(--mu);display:block;margin-bottom:12px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:14px;margin-bottom:8px;border-radius:12px;background:var(--card);border:1px solid var(--bd);font-size:15px}
+.opt b{width:22px;display:inline-block;color:var(--ac)}.opt span{flex:1}
+</style></head><body>
+<header><h1 dir="ltr" style="display:flex;align-items:center;gap:10px"><img src="1-pharma-96.png" alt="" style="width:44px;height:44px;border-radius:11px">Pharmastudy</h1><p>شرح صوتي بالعربي المصري، مرتب حسب المشكلة، مع حالات عملاء وروتين كامل</p><div class="tabs" id="tb"></div><div class="bar"><i id="pb"></i></div><div class="stat" id="st"></div></header>
+<main id="m"></main>
+<div id="pl"><div class="box"><div class="ctl"><button onclick="cl()">✕ رجوع</button></div><video id="v" controls playsinline></video><div class="ttl" id="t"></div>
+<div class="ctl" id="sp"></div><div class="ctl"><button id="pv">◀ السابق</button><button id="nx">التالي ▶</button></div><div class="nx" id="nt"></div>
+<div class="note">المحتوى مبني على كورس The Cosmetologist (PharmAcademy). أمثلة حالات العملاء ومرطبات الجفاف اقتراحات تعليمية وليست نصًا من الكورس. المنتجات من: Vichy, Bioderma, La Roche-Posay, Eucerin, CeraVe, Uriage.</div></div></div>
+<div id="md"><div class="mb"><h3>إضافة ملف</h3><select id="fk"><option value="video">فيديو</option><option value="pdf">PDF</option></select><input type="file" id="fi" accept="video/*"><input id="ft" placeholder="الاسم"><select id="fs"><option value="cos">Cosmetology</option><option value="ph">Pharmacology</option></select><div id="fe"></div><div class="ctl" style="padding:0"><button class="on" id="fsave">حفظ</button><button onclick="mc()">إلغاء</button></div></div></div>
+<script>function ap(){const l=localStorage.th=="light";document.documentElement.classList.toggle("light",l);if(window.so1){so1.innerHTML=(l?"":"<b>✓</b>")+"<span>داكن (أسود وفضي)</span>";so2.innerHTML=(l?"<b>✓</b>":"")+"<span>فاتح</span>"}document.querySelector("meta[name=theme-color]").content=l?"#f2f3f5":"#000000"}function sm_hide(){const m=document.getElementById("sm");m.classList.remove("sh2");setTimeout(()=>{if(!m.classList.contains("sh2"))m.classList.remove("on")},260)}function sm_open(){const m=document.getElementById("sm");if(m.classList.contains("sh2"))return;m.classList.add("on");ap();try{history.pushState({sm:1},"")}catch(e){}setTimeout(()=>m.classList.add("sh2"),20)}function sm_close(){if(history.state&&history.state.sm)history.back();else sm_hide()}window.addEventListener("popstate",sm_hide);function sm(v){localStorage.th=v;ap()}ap();const MP={"skin-matrix-v4.pdf": "1","sum-acne.ogg": "1","sum-dry.ogg": "2","sum-eye.ogg": "3","sum-lips.ogg": "4","sum-basics.ogg": "5","sum-pigmentation.ogg": "6","sum-wrinkles.ogg": "7","sum-sensitive.ogg": "8","sum-interview-qa.ogg": "9","sum-hair-treatment.ogg": "10","sum-hair-topicals.ogg": "11", "acne-1.mp4": "14", "acne-2.mp4": "27", "dry-1.mp4": "16", "dry-2.mp4": "17", "eye-1.mp4": "18", "eye-2.mp4": "19", "lip-1.mp4": "20", "lip-2.mp4": "21", "acne-1.jpg": "6", "acne-2.jpg": "7", "dry-1.jpg": "8", "dry-2.jpg": "9", "eye-1.jpg": "10", "eye-2.jpg": "11", "lip-1.jpg": "12", "lip-2.jpg": "13", "cosmetology-1.pdf": "26", "cosmetology-2.pdf": "23", "cosmetology-3.pdf": "24", "cosmetology-4.pdf": "25", "skin-1.mp4": "19", "skin-2.mp4": "17", "pig-1.mp4": "18", "wrk-1.mp4": "20", "sens-1.mp4": "21", "qa-1.mp4": "22", "skin-1.jpg": "10", "skin-2.jpg": "11", "pig-1.jpg": "12", "wrk-1.jpg": "13", "sens-1.jpg": "14", "qa-1.jpg": "15", "hair-4.mp4": "2", "hair-4.jpg": "3", "note-hair-topicals.pdf": "25", "hair-1.mp4": "14", "hair-2.mp4": "15", "hair-3.mp4": "16", "hair-1.jpg": "12", "hair-2.jpg": "13", "hair-3.jpg": "17", "note-en-acne.pdf": "2", "note-en-dry.pdf": "4", "note-en-eye.pdf": "6", "note-en-lips.pdf": "8", "note-en-basics.pdf": "10", "note-en-pigmentation.pdf": "12", "note-en-wrinkles.pdf": "14", "note-en-sensitive.pdf": "16", "note-en-interview-qa.pdf": "18", "note-en-hair-basics.pdf": "20", "note-en-hair-alopecia.pdf": "22", "note-en-hair-treatment.pdf": "24", "note-en-hair-topicals.pdf": "26", "note-en2-acne.pdf": "1", "note-en2-dry.pdf": "2", "note-en2-eye.pdf": "3", "note-en2-lips.pdf": "4", "note-en2-basics.pdf": "5", "note-en2-pigmentation.pdf": "6", "note-en2-wrinkles.pdf": "7", "note-en2-sensitive.pdf": "8", "note-en2-interview-qa.pdf": "9", "note-en2-hair-alopecia.pdf": "10", "note-en2-hair-treatment.pdf": "11", "note-en2-hair-topicals.pdf": "12", "note-ar2-acne.pdf": "1", "note-ar2-dry.pdf": "2", "note-ar2-eye.pdf": "3", "note-ar2-lips.pdf": "4", "note-ar2-basics.pdf": "5", "note-ar2-pigmentation.pdf": "6", "note-ar2-wrinkles.pdf": "7", "note-ar2-sensitive.pdf": "8", "note-ar2-interview-qa.pdf": "9", "note-ar2-hair-alopecia.pdf": "10", "note-ar2-hair-treatment.pdf": "11", "note-ar2-hair-topicals.pdf": "12", "note-en3-acne.pdf": "13", "note-en3-dry.pdf": "14", "note-en3-eye.pdf": "15", "note-en3-lips.pdf": "16", "note-en3-basics.pdf": "17", "note-en3-pigmentation.pdf": "18", "note-en3-wrinkles.pdf": "19", "note-en3-sensitive.pdf": "20", "note-en3-interview-qa.pdf": "21", "note-en3-hair-alopecia.pdf": "22", "note-en3-hair-treatment.pdf": "23", "note-en3-hair-topicals.pdf": "24", "manifest.json": "28", "sw.js": "3", "note-acne.pdf": "1", "note-dry.pdf": "3", "note-eye.pdf": "5", "note-lips.pdf": "7", "note-basics.pdf": "9", "note-pigmentation.pdf": "11", "note-wrinkles.pdf": "13", "note-sensitive.pdf": "15", "note-interview-qa.pdf": "17", "note-hair-basics.pdf": "19", "note-hair-alopecia.pdf": "21", "note-hair-treatment.pdf": "23"};const FN=n=>(MP[n]?MP[n]+'-':'')+n;
+
+const D=[
+{n:"١",t:"حب الشباب والبشرة الدهنية",a:[{f: "sum-acne", t: "ملخص: المكونات الفعالة لحب الشباب"}],d:"من الفهم للعلاج",v:[
+ {id:"acne-1",t:"الجزء ١: إزاي حب الشباب بيتكون، والـ 7 حالات، وأمثلة عملاء",m:"6 د"},
+ {id:"acne-2",t:"الجزء ٢: الروتين الكامل صباحًا ومساءً والمنتجات",m:"6 د"}]},
+{n:"٢",t:"الجفاف (Xerosis)",a:[{f: "sum-dry", t: "ملخص: المكونات الفعالة للجفاف"}],d:"الدرجات الثلاث والروتين",v:[
+ {id:"dry-1",t:"الجزء ١: الفرق بين الجافة والـ Xerosis، الدرجات، حالات",m:"6 د"},
+ {id:"dry-2",t:"الجزء ٢: غسول ومرطب وروتين كامل",m:"6 د"}]},
+{n:"٣",t:"منطقة العين",a:[{f: "sum-eye", t: "ملخص: المكونات الفعالة لمنطقة العين"}],d:"الهالات والانتفاخ والتجاعيد والمنتجات",v:[
+ {id:"eye-1",t:"الجزء ١: ليه جلد العين مختلف، الهالات، الانتفاخ، حالات",m:"6 د"},
+ {id:"eye-2",t:"الجزء ٢: المنتجات وطريقة التطبيق والروتين",m:"6 د"}]},{n:"٤",t:"العناية بالشفايف",a:[{f: "sum-lips", t: "ملخص: المكونات الفعالة للشفايف"}],d:"الجفاف والتشقق والتصبغ والمنتجات",v:[
+ {id:"lip-1",t:"الجزء ١: ليه الشفايف مختلفة، الجفاف، التشقق، التصبغ، حالات",m:"6 د"},
+ {id:"lip-2",t:"الجزء ٢: المنتجات والروتين",m:"5 د"}]},{n:"٥",t:"أساسيات العناية بالبشرة",a:[{f: "sum-basics", t: "ملخص: المكونات الفعالة للأساسيات"}],d:"المرطبات والتقشير والواقي والمكونات الفعالة",v:[
+ {id:"skin-1",t:"الجزء ١: المرطبات والتقشير بالأحماض وحالات",m:"5 د"},
+ {id:"skin-2",t:"الجزء ٢: واقي الشمس وفيتامين C والنياسيناميد والريتينول وروتين",m:"5 د"}]},
+{n:"٦",t:"التصبغات",a:[{f: "sum-pigmentation", t: "ملخص: المكونات الفعالة للتصبغات"}],d:"الميلازما وتصبغ ما بعد الحب والروتين",v:[
+ {id:"pig-1",t:"الشرح والحالات والروتين الكامل",m:"4.5 د"}]},
+{n:"٧",t:"التجاعيد والشيخوخة",a:[{f: "sum-wrinkles", t: "ملخص: المكونات الفعالة للتجاعيد"}],d:"المكونات وحالات وروتين صباحي ومسائي",v:[
+ {id:"wrk-1",t:"الشرح والحالات والروتين الكامل",m:"5 د"}]},
+{n:"٨",t:"البشرة الحساسة",a:[{f: "sum-sensitive", t: "ملخص: المكونات الفعالة للبشرة الحساسة"}],d:"تلف الحاجز وحالة كاملة",v:[
+ {id:"sens-1",t:"حالة كاملة وروتين الترميم",m:"4 د"}]},
+{n:"٩",t:"أسئلة مقابلات الصيدليات",a:[{f: "sum-interview-qa", t: "ملخص: أسئلة المقابلات"}],d:"البشرة والشعر والقشرة",v:[
+ {id:"qa-1",t:"أسئلة وأجوبة شائعة",m:"5 د"}]},
+{n:"١٠",t:"الشعر",a:[{f: "sum-hair-treatment", t: "ملخص: مكونات علاج الشعر"}, {f: "sum-hair-topicals", t: "ملخص: المنتجات الموضعية للشعر"}],d:"التشريح والتساقط وعلاجه (من قسم الشعر في الكورس)",v:[
+ {id:"hair-1",t:"أساسيات الشعر: التركيب والطبقات ودورة الحياة",m:"5 د"},
+ {id:"hair-2",t:"أنواع تساقط الشعر",m:"6 د"},
+ {id:"hair-3",t:"علاج التساقط ١: المينوكسيديل ومضادات الأندروجين",m:"6 د"},
+ {id:"hair-4",t:"علاج التساقط ٢: المنتجات الموضعية في الكورس",m:"6 د"}]}];
+let UV=[];const vk=u=>(u.kind||'video')=='video';function lst(){return T=='cos'?[...D.flatMap(q=>q.s?[]:q.v),...UV.filter(u=>u.sec=='cos'&&vk(u))]:UV.filter(u=>u.sec=='ph'&&vk(u))}
+const W=JSON.parse(localStorage.w||"{}"),P=JSON.parse(localStorage.p||"{}");let L=[];
+const v=document.getElementById('v');let cur=0,T=localStorage.t||'cos',U=localStorage.u||'vid',cu='';
+function sub(x){U=x;localStorage.u=x;R()}
+const dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('juststudy',1);r.onupgradeneeded=()=>r.result.createObjectStore('v',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+function tx(mode,fn){return dbp.then(db=>new Promise((res,rej)=>{const t=db.transaction('v',mode),rq=fn(t.objectStore('v'));t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}))}
+async function loadUV(){try{UV=(await tx('readonly',s=>s.getAll())).sort((a,b)=>a.ts-b.ts)}catch(e){UV=[]}R()}
+const PD=[{t:'جدول المنتجات لكل مشكلة (للمراجعة، أفقي)',s:'صفوف: المشكلة، أعمدة: نوع المنتج. لفّ الموبايل أفقي',f:'skin-matrix-v4'},{t:'مذكرة: حب الشباب والبشرة الدهنية',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-ar2-acne'},{t:'Study note (English): Acne and oily skin',s:'Summary of the video, mobile friendly',f:'note-en3-acne'},{t:'مذكرة: البشرة الجافة',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-ar2-dry'},{t:'Study note (English): Dry skin',s:'Summary of the video, mobile friendly',f:'note-en3-dry'},{t:'مذكرة: العين والهالات',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-ar2-eye'},{t:'Study note (English): Eye area and dark circles',s:'Summary of the video, mobile friendly',f:'note-en3-eye'},{t:'مذكرة: الشفايف',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-ar2-lips'},{t:'Study note (English): Lips',s:'Summary of the video, mobile friendly',f:'note-en3-lips'},{t:'مذكرة: أساسيات البشرة',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-ar2-basics'},{t:'Study note (English): Skincare basics',s:'Summary of the video, mobile friendly',f:'note-en3-basics'},{t:'مذكرة: التصبغات',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-ar2-pigmentation'},{t:'Study note (English): Pigmentation',s:'Summary of the video, mobile friendly',f:'note-en3-pigmentation'},{t:'مذكرة: التجاعيد',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-ar2-wrinkles'},{t:'Study note (English): Wrinkles',s:'Summary of the video, mobile friendly',f:'note-en3-wrinkles'},{t:'مذكرة: البشرة الحساسة',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-ar2-sensitive'},{t:'Study note (English): Sensitive skin',s:'Summary of the video, mobile friendly',f:'note-en3-sensitive'},{t:'مذكرة: أسئلة المقابلة',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-ar2-interview-qa'},{t:'Study note (English): Interview Q&A',s:'Summary of the video, mobile friendly',f:'note-en3-interview-qa'},{t:'مذكرة: أساسيات الشعر',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-hair-basics'},{t:'Study note (English): Hair basics',s:'Summary of the video, mobile friendly',f:'note-en-hair-basics'},{t:'مذكرة: أنواع تساقط الشعر',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-ar2-hair-alopecia'},{t:'Study note (English): Types of hair loss',s:'Summary of the video, mobile friendly',f:'note-en3-hair-alopecia'},{t:'مذكرة: علاج تساقط الشعر ١',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-ar2-hair-treatment'},{t:'Study note (English): Hair loss treatment 1',s:'Summary of the video, mobile friendly',f:'note-en3-hair-treatment'},{t:'مذكرة: علاج تساقط الشعر ٢ (المنتجات الموضعية)',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-ar2-hair-topicals'},{t:'Study note (English): Hair loss treatment 2 (topical products)',s:'Summary of the video, mobile friendly',f:'note-en3-hair-topicals'}];
+function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function tab(x){T=x;localStorage.t=x;R()}
+function pcard(x){return `<div class="card" onclick="opdf('${x.id}')"><div class="ph0" style="font-size:16px">PDF</div><div><h3>${esc(x.t)}</h3><span>${esc(x.m||'')}</span></div><button class="dl" onclick="event.stopPropagation();rm('${x.id}')">مسح ✕</button></div>`}
+function card(x){const u=!!x.blob,img=u?(x.p?`<img src="${x.p}" alt="">`:'<div class="ph0">▶</div>'):`<img src="${FN(x.id+'.jpg')}" alt="">`;
+return `<div class="card ${W[x.id]?'done':''}" onclick="op('${x.id}')">${img}<div style="padding-top:40px"><h3>${esc(x.t)}</h3><span>${esc(x.m||'')}${P[x.id]&&!W[x.id]?' · كملت '+Math.round(P[x.id])+'%':''}</span></div>${u?`<button class="dl" onclick="event.stopPropagation();rm('${x.id}')">مسح ✕</button>`:dlBtn('v',x.id)}</div>`}
+function acard(a){return `<div class="card" style="cursor:default;flex-direction:column;gap:6px;padding:12px"><h3 style="padding:0">🎧 ${esc(a.t)}</h3><audio controls preload="none" style="width:100%" src="${FN(a.f+'.ogg')}"></audio></div>`}
+function R(){L=lst();tb.innerHTML=`<button class="${T=='cos'?'on':''}" onclick="tab('cos')">Cosmetology</button><button class="${T=='ph'?'on':''}" onclick="tab('ph')">Pharmacology</button>`;
+const addb='<button class="add" onclick="mo()">＋ إضافة فيديو أو PDF من الموبايل</button>';
+const sb=`<div class="sub"><button class="${U=='vid'?'on':''}" onclick="sub('vid')">Video</button><button class="${U=='pdf'?'on':''}" onclick="sub('pdf')">PDF</button></div>`;
+const up=UV.filter(u=>u.sec==T&&!vk(u));
+if(U=='pdf'){pb.parentNode.style.display='none';st.textContent='';
+const own=up.length?'<section class="sec"><h2><b>＋</b>ملفاتي</h2><small>اللي ضفته بنفسك</small>'+up.map(pcard).join('')+'</section>':'';
+if(T=='cos')m.innerHTML=sb+addb+'<section class="sec"><h2><b>PDF</b>مذكرات المراجعة</h2><small>مذكرة PDF لكل موضوع اتشرح. اضغط لفتح الملف</small>'+PD.map(x=>`<div class="card" onclick="openNote('${x.f}')"><div class="ph0" style="font-size:16px;flex:0 0 22%">PDF</div><div><h3>${x.t}</h3><span>${x.s}</span></div><div style="display:flex;flex-direction:column;gap:6px">${dlBtn('p',x.f)}<button class="dl" style="top:42px" onclick="event.stopPropagation();openNote('${x.f}',1)">↗ فتح بتطبيق تاني</button></div></div>`).join('')+'</section>'+own;
+else m.innerHTML=sb+addb+(own||'<section class="sec"><h2><b>Rx</b>Pharmacology</h2><small>قريبًا</small><div class="card soon"><h3>قيد التجهيز: اضغط "إضافة" وضيف ملفات PDF للفارماكولوجي بنفسك</h3></div></section>');return}
+const uv=UV.filter(u=>u.sec==T&&vk(u));
+if(T=='ph'){const dn=uv.filter(x=>W[x.id]).length;pb.parentNode.style.display=uv.length?'':'none';pb.style.width=uv.length?100*dn/uv.length+'%':0;st.textContent=uv.length?`شاهدت ${dn} من ${uv.length} فيديوهات`:'';
+m.innerHTML=sb+addb+'<section class="sec"><h2><b>Rx</b>Pharmacology</h2>'+(uv.length?'<small>فيديوهاتك</small>'+uv.map(card).join(''):'<small>قريبًا</small><div class="card soon"><h3>قيد التجهيز: اضغط "إضافة" وضيف فيديوهات الفارماكولوجي بنفسك</h3></div>')+'</section>';return}
+pb.parentNode.style.display='';const dn=L.filter(x=>W[x.id]).length;pb.style.width=100*dn/Math.max(1,L.length)+"%";st.textContent=`شاهدت ${dn} من ${L.length} فيديوهات`;
+m.innerHTML=sb+addb+D.map(q=>`<section class="sec"><h2><b>${q.n}</b>${q.t}</h2><small>${q.d}</small>`+(q.s?`<div class="card soon"><h3>قيد التجهيز</h3></div>`:q.v.map(card).join('')+(q.a||[]).map(acard).join(''))+`</section>`).join('')+(uv.length?`<section class="sec"><h2><b>＋</b>فيديوهاتي</h2><small>اللي ضفته بنفسك</small>`+uv.map(card).join('')+`</section>`:'')}
+function op(id){L=lst();cur=L.findIndex(x=>x.id==id);pl.classList.add('on');if(cu){URL.revokeObjectURL(cu);cu=''}const x=L[cur];if(x.blob){cu=URL.createObjectURL(x.blob);v.src=cu}else v.src=FN(id+'.mp4');t.textContent=x.t;
+nt.textContent=cur<L.length-1?'التالي: '+L[cur+1].t:'آخر فيديو متاح حاليًا';v.currentTime=0;v.play().catch(()=>{});}
+function cl(){v.pause();v.removeAttribute('src');v.load();if(cu){URL.revokeObjectURL(cu);cu=''}pl.classList.remove('on');R()}
+pv.onclick=()=>op(L[Math.max(0,cur-1)].id);nx.onclick=()=>op(L[Math.min(L.length-1,cur+1)].id);
+v.ontimeupdate=()=>{if(v.duration){P[L[cur].id]=100*v.currentTime/v.duration;localStorage.p=JSON.stringify(P)}};
+v.onended=()=>{W[L[cur].id]=1;localStorage.w=JSON.stringify(W)};
+sp.innerHTML=[0.75,1,1.25,1.5].map(r=>`<button class="${r==1?'on':''}" onclick="v.playbackRate=${r};[...sp.children].forEach(b=>b.classList.remove('on'));this.classList.add('on')">${r}x</button>`).join('');
+
+function mo(){fe.textContent='';fi.value='';ft.value='';fs.value=T;fk.value=U=='pdf'?'pdf':'video';fk.onchange();md.classList.add('on')}
+fk.onchange=()=>{fi.accept=fk.value=='pdf'?'application/pdf':'video/*';fi.value=''};
+function mc(){md.classList.remove('on')}
+fi.onchange=()=>{const f=fi.files[0];if(f&&!ft.value)ft.value=f.name.replace(/\.[^.]+$/,'')};
+function thumb(file){return new Promise(res=>{const u=URL.createObjectURL(file),e=document.createElement('video');e.muted=true;e.preload='metadata';e.src=u;let d=0;const fin=(p,du)=>{if(d)return;d=1;URL.revokeObjectURL(u);res({p,du})};e.onloadeddata=()=>{e.currentTime=Math.min(1,(e.duration||2)/2)};e.onseeked=()=>{try{const c=document.createElement('canvas');c.width=320;c.height=180;c.getContext('2d').drawImage(e,0,0,320,180);fin(c.toDataURL('image/jpeg',.6),e.duration)}catch(x){fin('',e.duration)}};e.onerror=()=>fin('',0);setTimeout(()=>fin('',0),7000)})}
+fsave.onclick=async()=>{const f=fi.files[0],t0=ft.value.trim(),kd=fk.value;if(!f){fe.textContent='اختار الملف الأول';return}if(!t0){fe.textContent='اكتب اسم للفيديو';return}
+fsave.disabled=true;fe.style.color='#8fb8bf';fe.textContent='جاري الحفظ...';
+try{const th=kd=='pdf'?{p:'',du:0}:await thumb(f),mb=Math.max(1,Math.round(f.size/1048576)),dm=th.du?Math.round(th.du/60)+' د · ':'';
+const r={id:'u'+Date.now(),kind:kd,t:t0,sec:fs.value,blob:f,type:f.type,size:f.size,ts:Date.now(),p:th.p,m:dm+mb+' MB (على الجهاز)'};
+await tx('readwrite',s=>s.put(r));UV.push(r);T=r.sec;localStorage.t=T;U=kd=='pdf'?'pdf':'vid';localStorage.u=U;mc();R();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+catch(e){fe.style.color='#fca5a5';fe.textContent='معرفتش أحفظ الفيديو (المساحة ممكن تكون ناقصة): '+(e&&e.name||'')}
+fsave.disabled=false};
+async function rm(id){if(!confirm('تمسح الفيديو ده من الموبايل؟'))return;try{await tx('readwrite',s=>s.delete(id));UV=UV.filter(x=>x.id!=id);delete W[id];delete P[id];localStorage.w=JSON.stringify(W);localStorage.p=JSON.stringify(P)}catch(e){}R()}
+async function opdf(id){const x=UV.find(q=>q.id==id);if(!x)return;
+if(window.AndroidBridge){try{AndroidBridge.beginPdf(x.id+'.pdf');const CH=786432;for(let o=0;o<x.blob.size;o+=CH){const buf=await x.blob.slice(o,o+CH).arrayBuffer();let b='',a=new Uint8Array(buf);for(let k=0;k<a.length;k+=8192)b+=String.fromCharCode.apply(null,a.subarray(k,k+8192));AndroidBridge.chunkPdf(btoa(b))}AndroidBridge.endPdf(x.t)}catch(e){alert('معرفتش أفتح الملف')}return}
+const u=URL.createObjectURL(new Blob([x.blob],{type:'application/pdf'}));window.open(u,'_blank')}
+const DLN='dl-v1';let DL=new Set();const HAS='caches' in window;
+const dlk=(k,id)=>new URL(FN(id+(k=='v'?'.mp4':'.pdf')),location.href).href;
+function dlBtn(k,id){if(!HAS)return '';const on=DL.has(dlk(k,id));return `<button class="dl" style="${on?'background:var(--bd);color:var(--tx)':''}" onclick="event.stopPropagation();dlTog('${k}','${id}',this)">${on?'✓ محمّل · مسح':'⬇ تحميل'}</button>`}
+async function dlInit(){if(!HAS)return;try{const c=await caches.open(DLN);DL=new Set((await c.keys()).map(r=>r.url))}catch(e){}R()}
+async function dlTog(k,id,b){const u=dlk(k,id);try{const c=await caches.open(DLN);if(DL.has(u)){if(!confirm('مسح التحميل من الموبايل؟'))return;await c.delete(u);DL.delete(u)}else{b.textContent='جاري التحميل... ';b.disabled=true;const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;await c.put(u,r);DL.add(u)}}catch(e){alert('فشل التحميل. اتأكد من النت ومن مساحة الموبايل وحاول تاني')}R()}
+async function openNote(f,sh){const u=dlk('p',f);try{const r=await fetch(u);if(!r.ok)throw 0;const bl=await r.blob();if(window.AndroidBridge&&AndroidBridge.beginPdf){if(AndroidBridge.setShare)AndroidBridge.setShare(!!sh);AndroidBridge.beginPdf(f+'.pdf');const CH=786432;for(let o=0;o<bl.size;o+=CH){const buf=await bl.slice(o,o+CH).arrayBuffer();let b='',a=new Uint8Array(buf);for(let k=0;k<a.length;k+=8192)b+=String.fromCharCode.apply(null,a.subarray(k,k+8192));AndroidBridge.chunkPdf(btoa(b))}AndroidBridge.endPdf(f)}else if(sh&&navigator.canShare&&navigator.canShare({files:[new File([bl],f+'.pdf',{type:'application/pdf'})]}))await navigator.share({files:[new File([bl],f+'.pdf',{type:'application/pdf'})]});else window.open(URL.createObjectURL(bl),'_blank')}catch(e){alert('الملف مش متاح دلوقتي. حمّله وانت على النت')}}
+loadUV();
+R();dlInit();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('3-sw.js');
+</script><button id="hb" onclick="sm_open()" aria-label="الإعدادات"><i></i><i></i><i></i></button>
+<div id="sm" onclick="if(event.target==this)sm_close()"><div class="sh"><div style="display:flex;align-items:center;justify-content:space-between"><h3>الإعدادات</h3><button onclick="sm_close()" aria-label="إغلاق" style="width:38px;height:38px;padding:0;font-size:20px;line-height:1;border-radius:50%">✕</button></div><small>الوضع</small><button class="opt" id="so1" onclick="sm('dark')"></button><button class="opt" id="so2" onclick="sm('light')"></button><button class="opt" style="justify-content:center" onclick="sm_close()">إغلاق</button></div></div>
+</body></html>
