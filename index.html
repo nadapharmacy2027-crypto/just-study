@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Just Study</title><meta name="theme-color" content="#0f766e">
+<title>Just Study</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f766e">
 <style>
 :root{--bg:#0b1f23;--card:#12313a;--ac:#2dd4bf;--tx:#ecfeff;--mu:#8fb8bf}
 *{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;padding-bottom:40px}
@@ -41,7 +41,7 @@ button.on{background:var(--ac);color:#06312d;border-color:var(--ac)}
 <div class="ctl" id="sp"></div><div class="ctl"><button id="pv">◀ السابق</button><button id="nx">التالي ▶</button></div><div class="nx" id="nt"></div>
 <div class="note">المحتوى مبني على كورس The Cosmetologist (PharmAcademy). أمثلة حالات العملاء ومرطبات الجفاف اقتراحات تعليمية وليست نصًا من الكورس. المنتجات من: Vichy, Bioderma, La Roche-Posay, Eucerin, CeraVe, Uriage.</div></div></div>
 <div id="md"><div class="mb"><h3>إضافة ملف</h3><select id="fk"><option value="video">فيديو</option><option value="pdf">PDF</option></select><input type="file" id="fi" accept="video/*"><input id="ft" placeholder="الاسم"><select id="fs"><option value="cos">Cosmetology</option><option value="ph">Pharmacology</option></select><div id="fe"></div><div class="ctl" style="padding:0"><button class="on" id="fsave">حفظ</button><button onclick="mc()">إلغاء</button></div></div></div>
-<script>const MP={"acne-1.mp4": "14", "acne-2.mp4": "27", "dry-1.mp4": "16", "dry-2.mp4": "17", "eye-1.mp4": "18", "eye-2.mp4": "19", "lip-1.mp4": "20", "lip-2.mp4": "21", "acne-1.jpg": "6", "acne-2.jpg": "7", "dry-1.jpg": "8", "dry-2.jpg": "9", "eye-1.jpg": "10", "eye-2.jpg": "11", "lip-1.jpg": "12", "lip-2.jpg": "13", "cosmetology-1.pdf": "26", "cosmetology-2.pdf": "23", "cosmetology-3.pdf": "24", "cosmetology-4.pdf": "25"};function FN(n){return MP[n]+"-"+n}
+<script>const MP={"acne-1.mp4": "14", "acne-2.mp4": "27", "dry-1.mp4": "16", "dry-2.mp4": "17", "eye-1.mp4": "18", "eye-2.mp4": "19", "lip-1.mp4": "20", "lip-2.mp4": "21", "acne-1.jpg": "6", "acne-2.jpg": "7", "dry-1.jpg": "8", "dry-2.jpg": "9", "eye-1.jpg": "10", "eye-2.jpg": "11", "lip-1.jpg": "12", "lip-2.jpg": "13", "cosmetology-1.pdf": "26", "cosmetology-2.pdf": "23", "cosmetology-3.pdf": "24", "cosmetology-4.pdf": "25", "skin-1.mp4": "19", "skin-2.mp4": "17", "pig-1.mp4": "18", "wrk-1.mp4": "20", "sens-1.mp4": "21", "qa-1.mp4": "22", "skin-1.jpg": "10", "skin-2.jpg": "11", "pig-1.jpg": "12", "wrk-1.jpg": "13", "sens-1.jpg": "14", "qa-1.jpg": "15"};function FN(n){return MP[n]+"-"+n}
 
 const D=[
 {n:"١",t:"حب الشباب والبشرة الدهنية",d:"من الفهم للعلاج",v:[
@@ -54,7 +54,17 @@ const D=[
  {id:"eye-1",t:"الجزء ١: ليه جلد العين مختلف، الهالات، الانتفاخ، حالات",m:"6 د"},
  {id:"eye-2",t:"الجزء ٢: المنتجات وطريقة التطبيق والروتين",m:"6 د"}]},{n:"٤",t:"العناية بالشفايف",d:"الجفاف والتشقق والتصبغ والمنتجات",v:[
  {id:"lip-1",t:"الجزء ١: ليه الشفايف مختلفة، الجفاف، التشقق، التصبغ، حالات",m:"6 د"},
- {id:"lip-2",t:"الجزء ٢: المنتجات والروتين",m:"5 د"}]},{n:"٥",t:"أساسيات العناية بالبشرة",d:"قريبًا",s:1}];
+ {id:"lip-2",t:"الجزء ٢: المنتجات والروتين",m:"5 د"}]},{n:"٥",t:"أساسيات العناية بالبشرة",d:"المرطبات والتقشير والواقي والمكونات الفعالة",v:[
+ {id:"skin-1",t:"الجزء ١: المرطبات والتقشير بالأحماض وحالات",m:"5 د"},
+ {id:"skin-2",t:"الجزء ٢: واقي الشمس وفيتامين C والنياسيناميد والريتينول وروتين",m:"5 د"}]},
+{n:"٦",t:"التصبغات",d:"الميلازما وتصبغ ما بعد الحب والروتين",v:[
+ {id:"pig-1",t:"الشرح والحالات والروتين الكامل",m:"4.5 د"}]},
+{n:"٧",t:"التجاعيد والشيخوخة",d:"المكونات وحالات وروتين صباحي ومسائي",v:[
+ {id:"wrk-1",t:"الشرح والحالات والروتين الكامل",m:"5 د"}]},
+{n:"٨",t:"البشرة الحساسة",d:"تلف الحاجز وحالة كاملة",v:[
+ {id:"sens-1",t:"حالة كاملة وروتين الترميم",m:"4 د"}]},
+{n:"٩",t:"أسئلة مقابلات الصيدليات",d:"البشرة والشعر والقشرة",v:[
+ {id:"qa-1",t:"أسئلة وأجوبة شائعة",m:"5 د"}]}];
 let UV=[];const vk=u=>(u.kind||'video')=='video';function lst(){return T=='cos'?[...D.flatMap(q=>q.s?[]:q.v),...UV.filter(u=>u.sec=='cos'&&vk(u))]:UV.filter(u=>u.sec=='ph'&&vk(u))}
 const W=JSON.parse(localStorage.w||"{}"),P=JSON.parse(localStorage.p||"{}");let L=[];
 const v=document.getElementById('v');let cur=0,T=localStorage.t||'cos',U=localStorage.u||'vid',cu='';
@@ -106,5 +116,5 @@ async function opdf(id){const x=UV.find(q=>q.id==id);if(!x)return;
 if(window.AndroidBridge){try{AndroidBridge.beginPdf(x.id+'.pdf');const CH=786432;for(let o=0;o<x.blob.size;o+=CH){const buf=await x.blob.slice(o,o+CH).arrayBuffer();let b='',a=new Uint8Array(buf);for(let k=0;k<a.length;k+=8192)b+=String.fromCharCode.apply(null,a.subarray(k,k+8192));AndroidBridge.chunkPdf(btoa(b))}AndroidBridge.endPdf(x.t)}catch(e){alert('معرفتش أفتح الملف')}return}
 const u=URL.createObjectURL(new Blob([x.blob],{type:'application/pdf'}));window.open(u,'_blank')}
 loadUV();
-R();if('serviceWorker'in navigator)0;
+R();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 </script></body></html>
