@@ -40,7 +40,7 @@ button.on{background:var(--ac);color:#06312d;border-color:var(--ac)}
 <div id="pl"><div class="box"><div class="ctl"><button onclick="cl()">✕ رجوع</button></div><video id="v" controls playsinline></video><div class="ttl" id="t"></div>
 <div class="ctl" id="sp"></div><div class="ctl"><button id="pv">◀ السابق</button><button id="nx">التالي ▶</button></div><div class="nx" id="nt"></div>
 <div class="note">المحتوى مبني على كورس The Cosmetologist (PharmAcademy). أمثلة حالات العملاء ومرطبات الجفاف اقتراحات تعليمية وليست نصًا من الكورس. المنتجات من: Vichy, Bioderma, La Roche-Posay, Eucerin, CeraVe, Uriage.</div></div></div>
-<div id="md"><div class="mb"><h3>إضافة فيديو</h3><input type="file" id="fi" accept="video/*"><input id="ft" placeholder="اسم الفيديو"><select id="fs"><option value="cos">Cosmetology</option><option value="ph">Pharmacology</option></select><div id="fe"></div><div class="ctl" style="padding:0"><button class="on" id="fsave">حفظ</button><button onclick="mc()">إلغاء</button></div></div></div>
+<div id="md"><div class="mb"><h3>إضافة ملف</h3><select id="fk"><option value="video">فيديو</option><option value="pdf">PDF</option></select><input type="file" id="fi" accept="video/*"><input id="ft" placeholder="الاسم"><select id="fs"><option value="cos">Cosmetology</option><option value="ph">Pharmacology</option></select><div id="fe"></div><div class="ctl" style="padding:0"><button class="on" id="fsave">حفظ</button><button onclick="mc()">إلغاء</button></div></div></div>
 <script>const MP={"acne-1.mp4": "14", "acne-2.mp4": "27", "dry-1.mp4": "16", "dry-2.mp4": "17", "eye-1.mp4": "18", "eye-2.mp4": "19", "lip-1.mp4": "20", "lip-2.mp4": "21", "acne-1.jpg": "6", "acne-2.jpg": "7", "dry-1.jpg": "8", "dry-2.jpg": "9", "eye-1.jpg": "10", "eye-2.jpg": "11", "lip-1.jpg": "12", "lip-2.jpg": "13", "cosmetology-1.pdf": "26", "cosmetology-2.pdf": "23", "cosmetology-3.pdf": "24", "cosmetology-4.pdf": "25"};function FN(n){return MP[n]+"-"+n}
 
 const D=[
@@ -55,7 +55,7 @@ const D=[
  {id:"eye-2",t:"الجزء ٢: المنتجات وطريقة التطبيق والروتين",m:"6 د"}]},{n:"٤",t:"العناية بالشفايف",d:"الجفاف والتشقق والتصبغ والمنتجات",v:[
  {id:"lip-1",t:"الجزء ١: ليه الشفايف مختلفة، الجفاف، التشقق، التصبغ، حالات",m:"6 د"},
  {id:"lip-2",t:"الجزء ٢: المنتجات والروتين",m:"5 د"}]},{n:"٥",t:"أساسيات العناية بالبشرة",d:"قريبًا",s:1}];
-let UV=[];function lst(){return T=='cos'?[...D.flatMap(q=>q.s?[]:q.v),...UV.filter(u=>u.sec=='cos')]:UV.filter(u=>u.sec=='ph')}
+let UV=[];const vk=u=>(u.kind||'video')=='video';function lst(){return T=='cos'?[...D.flatMap(q=>q.s?[]:q.v),...UV.filter(u=>u.sec=='cos'&&vk(u))]:UV.filter(u=>u.sec=='ph'&&vk(u))}
 const W=JSON.parse(localStorage.w||"{}"),P=JSON.parse(localStorage.p||"{}");let L=[];
 const v=document.getElementById('v');let cur=0,T=localStorage.t||'cos',U=localStorage.u||'vid',cu='';
 function sub(x){U=x;localStorage.u=x;R()}
@@ -65,16 +65,21 @@ async function loadUV(){try{UV=(await tx('readonly',s=>s.getAll())).sort((a,b)=>
 const PD=[{t:'كورس The Cosmetologist: الجزء ١ (صفحات 1 لـ 98)',s:'من أساسيات البشرة',f:'cosmetology-1'},{t:'الجزء ٢ (صفحات 99 لـ 196)',s:'أساسيات البشرة، ثم بداية الدهنية وحب الشباب',f:'cosmetology-2'},{t:'الجزء ٣ (صفحات 197 لـ 294)',s:'الدهنية وحب الشباب، الجفاف، بداية العين',f:'cosmetology-3'},{t:'الجزء ٤ (صفحات 295 لـ 392)',s:'العين والشفايف وأقسام البراندات',f:'cosmetology-4'}];
 function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function tab(x){T=x;localStorage.t=x;R()}
+function pcard(x){return `<div class="card" onclick="opdf('${x.id}')"><div class="ph0" style="font-size:16px">PDF</div><div><h3>${esc(x.t)}</h3><span>${esc(x.m||'')}</span></div><button class="dl" onclick="event.stopPropagation();rm('${x.id}')">مسح ✕</button></div>`}
 function card(x){const u=!!x.blob,img=u?(x.p?`<img src="${x.p}" alt="">`:'<div class="ph0">▶</div>'):`<img src="${FN(x.id+'.jpg')}" alt="">`;
 return `<div class="card ${W[x.id]?'done':''}" onclick="op('${x.id}')">${img}<div><h3>${esc(x.t)}</h3><span>${esc(x.m||'')}${P[x.id]&&!W[x.id]?' · كملت '+Math.round(P[x.id])+'%':''}</span></div>${u?`<button class="dl" onclick="event.stopPropagation();rm('${x.id}')">مسح ✕</button>`:''}</div>`}
 function R(){L=lst();tb.innerHTML=`<button class="${T=='cos'?'on':''}" onclick="tab('cos')">Cosmetology</button><button class="${T=='ph'?'on':''}" onclick="tab('ph')">Pharmacology</button>`;
-const addb='<button class="add" onclick="mo()">＋ إضافة فيديو من الموبايل</button>';
-if(T=='ph'){const uv=UV.filter(u=>u.sec=='ph');const dn=uv.filter(x=>W[x.id]).length;pb.parentNode.style.display=uv.length?'':'none';pb.style.width=uv.length?100*dn/uv.length+'%':0;st.textContent=uv.length?`شاهدت ${dn} من ${uv.length} فيديوهات`:'';
-m.innerHTML=addb+'<section class="sec"><h2><b>Rx</b>Pharmacology</h2>'+(uv.length?'<small>فيديوهاتك</small>'+uv.map(card).join(''):'<small>قريبًا</small><div class="card soon"><h3>قيد التجهيز: اضغط "إضافة فيديو" وضيف فيديوهات الفارماكولوجي بنفسك</h3></div>')+'</section>';return}
+const addb='<button class="add" onclick="mo()">＋ إضافة فيديو أو PDF من الموبايل</button>';
 const sb=`<div class="sub"><button class="${U=='vid'?'on':''}" onclick="sub('vid')">Video</button><button class="${U=='pdf'?'on':''}" onclick="sub('pdf')">PDF</button></div>`;
-if(U=='pdf'){pb.parentNode.style.display='none';st.textContent='';m.innerHTML=sb+'<section class="sec"><h2><b>PDF</b>ملفات الكورس</h2><small>اضغط لفتح الملف. الملفات كبيرة، فافتحها على واي فاي</small>'+PD.map(x=>`<a class="card" style="text-decoration:none;color:inherit" href="${FN(x.f+'.pdf')}" target="_blank"><div style="padding:16px"><h3>${x.t}</h3><span>${x.s} · PDF 98 صفحة</span></div></a>`).join('')+'</section>';return}
+const up=UV.filter(u=>u.sec==T&&!vk(u));
+if(U=='pdf'){pb.parentNode.style.display='none';st.textContent='';
+const own=up.length?'<section class="sec"><h2><b>＋</b>ملفاتي</h2><small>اللي ضفته بنفسك</small>'+up.map(pcard).join('')+'</section>':'';
+if(T=='cos')m.innerHTML=sb+addb+'<section class="sec"><h2><b>PDF</b>ملفات الكورس</h2><small>اضغط لفتح الملف. الملفات كبيرة، فافتحها على واي فاي</small>'+PD.map(x=>`<a class="card" style="text-decoration:none;color:inherit" href="${FN(x.f+'.pdf')}" target="_blank"><div style="padding:16px"><h3>${x.t}</h3><span>${x.s} · PDF 98 صفحة</span></div></a>`).join('')+'</section>'+own;
+else m.innerHTML=sb+addb+(own||'<section class="sec"><h2><b>Rx</b>Pharmacology</h2><small>قريبًا</small><div class="card soon"><h3>قيد التجهيز: اضغط "إضافة" وضيف ملفات PDF للفارماكولوجي بنفسك</h3></div></section>');return}
+const uv=UV.filter(u=>u.sec==T&&vk(u));
+if(T=='ph'){const dn=uv.filter(x=>W[x.id]).length;pb.parentNode.style.display=uv.length?'':'none';pb.style.width=uv.length?100*dn/uv.length+'%':0;st.textContent=uv.length?`شاهدت ${dn} من ${uv.length} فيديوهات`:'';
+m.innerHTML=sb+addb+'<section class="sec"><h2><b>Rx</b>Pharmacology</h2>'+(uv.length?'<small>فيديوهاتك</small>'+uv.map(card).join(''):'<small>قريبًا</small><div class="card soon"><h3>قيد التجهيز: اضغط "إضافة" وضيف فيديوهات الفارماكولوجي بنفسك</h3></div>')+'</section>';return}
 pb.parentNode.style.display='';const dn=L.filter(x=>W[x.id]).length;pb.style.width=100*dn/Math.max(1,L.length)+"%";st.textContent=`شاهدت ${dn} من ${L.length} فيديوهات`;
-const uv=UV.filter(u=>u.sec=='cos');
 m.innerHTML=sb+addb+D.map(q=>`<section class="sec"><h2><b>${q.n}</b>${q.t}</h2><small>${q.d}</small>`+(q.s?`<div class="card soon"><h3>قيد التجهيز</h3></div>`:q.v.map(card).join(''))+`</section>`).join('')+(uv.length?`<section class="sec"><h2><b>＋</b>فيديوهاتي</h2><small>اللي ضفته بنفسك</small>`+uv.map(card).join('')+`</section>`:'')}
 function op(id){L=lst();cur=L.findIndex(x=>x.id==id);pl.classList.add('on');if(cu){URL.revokeObjectURL(cu);cu=''}const x=L[cur];if(x.blob){cu=URL.createObjectURL(x.blob);v.src=cu}else v.src=FN(id+'.mp4');t.textContent=x.t;
 nt.textContent=cur<L.length-1?'التالي: '+L[cur+1].t:'آخر فيديو متاح حاليًا';v.currentTime=0;v.play().catch(()=>{});}
@@ -84,18 +89,22 @@ v.ontimeupdate=()=>{if(v.duration){P[L[cur].id]=100*v.currentTime/v.duration;loc
 v.onended=()=>{W[L[cur].id]=1;localStorage.w=JSON.stringify(W)};
 sp.innerHTML=[0.75,1,1.25,1.5].map(r=>`<button class="${r==1?'on':''}" onclick="v.playbackRate=${r};[...sp.children].forEach(b=>b.classList.remove('on'));this.classList.add('on')">${r}x</button>`).join('');
 
-function mo(){fe.textContent='';fi.value='';ft.value='';fs.value=T;md.classList.add('on')}
+function mo(){fe.textContent='';fi.value='';ft.value='';fs.value=T;fk.value=U=='pdf'?'pdf':'video';fk.onchange();md.classList.add('on')}
+fk.onchange=()=>{fi.accept=fk.value=='pdf'?'application/pdf':'video/*';fi.value=''};
 function mc(){md.classList.remove('on')}
 fi.onchange=()=>{const f=fi.files[0];if(f&&!ft.value)ft.value=f.name.replace(/\.[^.]+$/,'')};
 function thumb(file){return new Promise(res=>{const u=URL.createObjectURL(file),e=document.createElement('video');e.muted=true;e.preload='metadata';e.src=u;let d=0;const fin=(p,du)=>{if(d)return;d=1;URL.revokeObjectURL(u);res({p,du})};e.onloadeddata=()=>{e.currentTime=Math.min(1,(e.duration||2)/2)};e.onseeked=()=>{try{const c=document.createElement('canvas');c.width=320;c.height=180;c.getContext('2d').drawImage(e,0,0,320,180);fin(c.toDataURL('image/jpeg',.6),e.duration)}catch(x){fin('',e.duration)}};e.onerror=()=>fin('',0);setTimeout(()=>fin('',0),7000)})}
-fsave.onclick=async()=>{const f=fi.files[0],t0=ft.value.trim();if(!f){fe.textContent='اختار ملف فيديو الأول';return}if(!t0){fe.textContent='اكتب اسم للفيديو';return}
+fsave.onclick=async()=>{const f=fi.files[0],t0=ft.value.trim(),kd=fk.value;if(!f){fe.textContent='اختار الملف الأول';return}if(!t0){fe.textContent='اكتب اسم للفيديو';return}
 fsave.disabled=true;fe.style.color='#8fb8bf';fe.textContent='جاري الحفظ...';
-try{const th=await thumb(f),mb=Math.round(f.size/1048576),dm=th.du?Math.round(th.du/60)+' د · ':'';
-const r={id:'u'+Date.now(),t:t0,sec:fs.value,blob:f,type:f.type,size:f.size,ts:Date.now(),p:th.p,m:dm+mb+' MB (على الجهاز)'};
-await tx('readwrite',s=>s.put(r));UV.push(r);T=r.sec;localStorage.t=T;if(T=='cos'){U='vid';localStorage.u='vid'}mc();R();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+try{const th=kd=='pdf'?{p:'',du:0}:await thumb(f),mb=Math.max(1,Math.round(f.size/1048576)),dm=th.du?Math.round(th.du/60)+' د · ':'';
+const r={id:'u'+Date.now(),kind:kd,t:t0,sec:fs.value,blob:f,type:f.type,size:f.size,ts:Date.now(),p:th.p,m:dm+mb+' MB (على الجهاز)'};
+await tx('readwrite',s=>s.put(r));UV.push(r);T=r.sec;localStorage.t=T;U=kd=='pdf'?'pdf':'vid';localStorage.u=U;mc();R();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
 catch(e){fe.style.color='#fca5a5';fe.textContent='معرفتش أحفظ الفيديو (المساحة ممكن تكون ناقصة): '+(e&&e.name||'')}
 fsave.disabled=false};
 async function rm(id){if(!confirm('تمسح الفيديو ده من الموبايل؟'))return;try{await tx('readwrite',s=>s.delete(id));UV=UV.filter(x=>x.id!=id);delete W[id];delete P[id];localStorage.w=JSON.stringify(W);localStorage.p=JSON.stringify(P)}catch(e){}R()}
+async function opdf(id){const x=UV.find(q=>q.id==id);if(!x)return;
+if(window.AndroidBridge){try{AndroidBridge.beginPdf(x.id+'.pdf');const CH=786432;for(let o=0;o<x.blob.size;o+=CH){const buf=await x.blob.slice(o,o+CH).arrayBuffer();let b='',a=new Uint8Array(buf);for(let k=0;k<a.length;k+=8192)b+=String.fromCharCode.apply(null,a.subarray(k,k+8192));AndroidBridge.chunkPdf(btoa(b))}AndroidBridge.endPdf(x.t)}catch(e){alert('معرفتش أفتح الملف')}return}
+const u=URL.createObjectURL(new Blob([x.blob],{type:'application/pdf'}));window.open(u,'_blank')}
 loadUV();
 R();if('serviceWorker'in navigator)0;
 </script></body></html>
