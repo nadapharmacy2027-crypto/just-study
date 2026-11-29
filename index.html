@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Just Study</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f766e">
+<title>Just Study</title><link rel="manifest" href="28-manifest.json"><meta name="theme-color" content="#0f766e">
 <style>
 :root{--bg:#0b1f23;--card:#12313a;--ac:#2dd4bf;--tx:#ecfeff;--mu:#8fb8bf}
 *{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;padding-bottom:40px}
@@ -41,7 +41,7 @@ button.on{background:var(--ac);color:#06312d;border-color:var(--ac)}
 <div class="ctl" id="sp"></div><div class="ctl"><button id="pv">◀ السابق</button><button id="nx">التالي ▶</button></div><div class="nx" id="nt"></div>
 <div class="note">المحتوى مبني على كورس The Cosmetologist (PharmAcademy). أمثلة حالات العملاء ومرطبات الجفاف اقتراحات تعليمية وليست نصًا من الكورس. المنتجات من: Vichy, Bioderma, La Roche-Posay, Eucerin, CeraVe, Uriage.</div></div></div>
 <div id="md"><div class="mb"><h3>إضافة ملف</h3><select id="fk"><option value="video">فيديو</option><option value="pdf">PDF</option></select><input type="file" id="fi" accept="video/*"><input id="ft" placeholder="الاسم"><select id="fs"><option value="cos">Cosmetology</option><option value="ph">Pharmacology</option></select><div id="fe"></div><div class="ctl" style="padding:0"><button class="on" id="fsave">حفظ</button><button onclick="mc()">إلغاء</button></div></div></div>
-<script>const MP={"acne-1.mp4": "14", "acne-2.mp4": "27", "dry-1.mp4": "16", "dry-2.mp4": "17", "eye-1.mp4": "18", "eye-2.mp4": "19", "lip-1.mp4": "20", "lip-2.mp4": "21", "acne-1.jpg": "6", "acne-2.jpg": "7", "dry-1.jpg": "8", "dry-2.jpg": "9", "eye-1.jpg": "10", "eye-2.jpg": "11", "lip-1.jpg": "12", "lip-2.jpg": "13", "cosmetology-1.pdf": "26", "cosmetology-2.pdf": "23", "cosmetology-3.pdf": "24", "cosmetology-4.pdf": "25", "skin-1.mp4": "19", "skin-2.mp4": "17", "pig-1.mp4": "18", "wrk-1.mp4": "20", "sens-1.mp4": "21", "qa-1.mp4": "22", "skin-1.jpg": "10", "skin-2.jpg": "11", "pig-1.jpg": "12", "wrk-1.jpg": "13", "sens-1.jpg": "14", "qa-1.jpg": "15"};function FN(n){return MP[n]+"-"+n}
+<script>const MP={"acne-1.mp4": "14", "acne-2.mp4": "27", "dry-1.mp4": "16", "dry-2.mp4": "17", "eye-1.mp4": "18", "eye-2.mp4": "19", "lip-1.mp4": "20", "lip-2.mp4": "21", "acne-1.jpg": "6", "acne-2.jpg": "7", "dry-1.jpg": "8", "dry-2.jpg": "9", "eye-1.jpg": "10", "eye-2.jpg": "11", "lip-1.jpg": "12", "lip-2.jpg": "13", "cosmetology-1.pdf": "26", "cosmetology-2.pdf": "23", "cosmetology-3.pdf": "24", "cosmetology-4.pdf": "25", "skin-1.mp4": "19", "skin-2.mp4": "17", "pig-1.mp4": "18", "wrk-1.mp4": "20", "sens-1.mp4": "21", "qa-1.mp4": "22", "skin-1.jpg": "10", "skin-2.jpg": "11", "pig-1.jpg": "12", "wrk-1.jpg": "13", "sens-1.jpg": "14", "qa-1.jpg": "15", "hair-1.mp4": "14", "hair-2.mp4": "15", "hair-3.mp4": "16", "hair-1.jpg": "12", "hair-2.jpg": "13", "hair-3.jpg": "17", "manifest.json": "28", "sw.js": "3", "note-acne.pdf": "1", "note-dry.pdf": "2", "note-eye.pdf": "3", "note-lips.pdf": "4", "note-basics.pdf": "5", "note-pigmentation.pdf": "6", "note-wrinkles.pdf": "7", "note-sensitive.pdf": "8", "note-interview-qa.pdf": "9", "note-hair-basics.pdf": "10", "note-hair-alopecia.pdf": "11", "note-hair-treatment.pdf": "18"};const FN=n=>(MP[n]?MP[n]+'-':'')+n;
 
 const D=[
 {n:"١",t:"حب الشباب والبشرة الدهنية",d:"من الفهم للعلاج",v:[
@@ -64,7 +64,11 @@ const D=[
 {n:"٨",t:"البشرة الحساسة",d:"تلف الحاجز وحالة كاملة",v:[
  {id:"sens-1",t:"حالة كاملة وروتين الترميم",m:"4 د"}]},
 {n:"٩",t:"أسئلة مقابلات الصيدليات",d:"البشرة والشعر والقشرة",v:[
- {id:"qa-1",t:"أسئلة وأجوبة شائعة",m:"5 د"}]}];
+ {id:"qa-1",t:"أسئلة وأجوبة شائعة",m:"5 د"}]},
+{n:"١٠",t:"الشعر",d:"التشريح والتساقط وعلاجه (من قسم الشعر في الكورس)",v:[
+ {id:"hair-1",t:"أساسيات الشعر: التركيب والطبقات ودورة الحياة",m:"5 د"},
+ {id:"hair-2",t:"أنواع تساقط الشعر",m:"6 د"},
+ {id:"hair-3",t:"علاج التساقط ١: المينوكسيديل ومضادات الأندروجين",m:"6 د"}]}];
 let UV=[];const vk=u=>(u.kind||'video')=='video';function lst(){return T=='cos'?[...D.flatMap(q=>q.s?[]:q.v),...UV.filter(u=>u.sec=='cos'&&vk(u))]:UV.filter(u=>u.sec=='ph'&&vk(u))}
 const W=JSON.parse(localStorage.w||"{}"),P=JSON.parse(localStorage.p||"{}");let L=[];
 const v=document.getElementById('v');let cur=0,T=localStorage.t||'cos',U=localStorage.u||'vid',cu='';
@@ -72,7 +76,7 @@ function sub(x){U=x;localStorage.u=x;R()}
 const dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('juststudy',1);r.onupgradeneeded=()=>r.result.createObjectStore('v',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
 function tx(mode,fn){return dbp.then(db=>new Promise((res,rej)=>{const t=db.transaction('v',mode),rq=fn(t.objectStore('v'));t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}))}
 async function loadUV(){try{UV=(await tx('readonly',s=>s.getAll())).sort((a,b)=>a.ts-b.ts)}catch(e){UV=[]}R()}
-const PD=[{t:'كورس The Cosmetologist: الجزء ١ (صفحات 1 لـ 98)',s:'من أساسيات البشرة',f:'cosmetology-1'},{t:'الجزء ٢ (صفحات 99 لـ 196)',s:'أساسيات البشرة، ثم بداية الدهنية وحب الشباب',f:'cosmetology-2'},{t:'الجزء ٣ (صفحات 197 لـ 294)',s:'الدهنية وحب الشباب، الجفاف، بداية العين',f:'cosmetology-3'},{t:'الجزء ٤ (صفحات 295 لـ 392)',s:'العين والشفايف وأقسام البراندات',f:'cosmetology-4'}];
+const PD=[{t:'مذكرة: حب الشباب والبشرة الدهنية',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-acne'},{t:'مذكرة: البشرة الجافة',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-dry'},{t:'مذكرة: العين والهالات',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-eye'},{t:'مذكرة: الشفايف',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-lips'},{t:'مذكرة: أساسيات البشرة',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-basics'},{t:'مذكرة: التصبغات',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-pigmentation'},{t:'مذكرة: التجاعيد',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-wrinkles'},{t:'مذكرة: البشرة الحساسة',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-sensitive'},{t:'مذكرة: أسئلة المقابلة',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-interview-qa'},{t:'مذكرة: أساسيات الشعر',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-hair-basics'},{t:'مذكرة: أنواع تساقط الشعر',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-hair-alopecia'},{t:'مذكرة: علاج تساقط الشعر ١',s:'ملخص من شرح الفيديو، مناسب للموبايل',f:'note-hair-treatment'}];
 function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function tab(x){T=x;localStorage.t=x;R()}
 function pcard(x){return `<div class="card" onclick="opdf('${x.id}')"><div class="ph0" style="font-size:16px">PDF</div><div><h3>${esc(x.t)}</h3><span>${esc(x.m||'')}</span></div><button class="dl" onclick="event.stopPropagation();rm('${x.id}')">مسح ✕</button></div>`}
@@ -84,7 +88,7 @@ const sb=`<div class="sub"><button class="${U=='vid'?'on':''}" onclick="sub('vid
 const up=UV.filter(u=>u.sec==T&&!vk(u));
 if(U=='pdf'){pb.parentNode.style.display='none';st.textContent='';
 const own=up.length?'<section class="sec"><h2><b>＋</b>ملفاتي</h2><small>اللي ضفته بنفسك</small>'+up.map(pcard).join('')+'</section>':'';
-if(T=='cos')m.innerHTML=sb+addb+'<section class="sec"><h2><b>PDF</b>ملفات الكورس</h2><small>اضغط لفتح الملف. الملفات كبيرة، فافتحها على واي فاي</small>'+PD.map(x=>`<a class="card" style="text-decoration:none;color:inherit" href="${FN(x.f+'.pdf')}" target="_blank"><div style="padding:16px"><h3>${x.t}</h3><span>${x.s} · PDF 98 صفحة</span></div></a>`).join('')+'</section>'+own;
+if(T=='cos')m.innerHTML=sb+addb+'<section class="sec"><h2><b>PDF</b>مذكرات المراجعة</h2><small>مذكرة PDF لكل موضوع اتشرح. اضغط لفتح الملف</small>'+PD.map(x=>`<a class="card" style="text-decoration:none;color:inherit" href="${FN(x.f+'.pdf')}" target="_blank"><div style="padding:16px"><h3>${x.t}</h3><span>${x.s} · PDF</span></div></a>`).join('')+'</section>'+own;
 else m.innerHTML=sb+addb+(own||'<section class="sec"><h2><b>Rx</b>Pharmacology</h2><small>قريبًا</small><div class="card soon"><h3>قيد التجهيز: اضغط "إضافة" وضيف ملفات PDF للفارماكولوجي بنفسك</h3></div></section>');return}
 const uv=UV.filter(u=>u.sec==T&&vk(u));
 if(T=='ph'){const dn=uv.filter(x=>W[x.id]).length;pb.parentNode.style.display=uv.length?'':'none';pb.style.width=uv.length?100*dn/uv.length+'%':0;st.textContent=uv.length?`شاهدت ${dn} من ${uv.length} فيديوهات`:'';
@@ -116,5 +120,5 @@ async function opdf(id){const x=UV.find(q=>q.id==id);if(!x)return;
 if(window.AndroidBridge){try{AndroidBridge.beginPdf(x.id+'.pdf');const CH=786432;for(let o=0;o<x.blob.size;o+=CH){const buf=await x.blob.slice(o,o+CH).arrayBuffer();let b='',a=new Uint8Array(buf);for(let k=0;k<a.length;k+=8192)b+=String.fromCharCode.apply(null,a.subarray(k,k+8192));AndroidBridge.chunkPdf(btoa(b))}AndroidBridge.endPdf(x.t)}catch(e){alert('معرفتش أفتح الملف')}return}
 const u=URL.createObjectURL(new Blob([x.blob],{type:'application/pdf'}));window.open(u,'_blank')}
 loadUV();
-R();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+R();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('3-sw.js');
 </script></body></html>
